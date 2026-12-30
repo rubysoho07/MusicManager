@@ -20,6 +20,20 @@ def health_check():
     return "OK, MusicManager is healthy!"
 
 
+@app.route("/keepalive")
+def keepalive():
+    """Supabase 무료 플랜의 비활성 일시정지를 막기 위해 가벼운 쿼리를 실행합니다.
+
+    Cloud Scheduler가 주기적으로 호출합니다.
+    """
+    try:
+        supabase.table("albums").select("id").limit(1).execute()
+    except Exception as e:
+        app.logger.error("Supabase keepalive failed: %s", e)
+        return Response(json.dumps({"status": "error"}), mimetype="application/json", status=503)
+    return Response(json.dumps({"status": "ok"}), mimetype="application/json")
+
+
 @app.route("/albums")
 def get_albums():
     page = int(request.args.get("page", 1))

@@ -45,6 +45,10 @@ flask run --host=0.0.0.0 --port=8080
 
 로컬 환경에서 확인하려면 `localhost:8080/health` 로 정상 동작을 확인할 수 있습니다.
 
+## Supabase 일시정지 방지
+
+Supabase 무료 플랜은 7일 동안 활동이 없으면 프로젝트가 일시정지됩니다. 이를 막기 위해 `/keepalive` 엔드포인트가 Supabase에 가벼운 조회 쿼리를 실행하며, Cloud Scheduler가 매주 월/목 09:00(KST)에 이 엔드포인트를 호출합니다. Cloud Scheduler 설정은 별도의 Terraform 저장소에서 관리합니다.
+
 ## 컨테이너 이미지 빌드
 
 이 프로젝트는 GCP의 Cloud Run으로 배포합니다. Cloud Run이 AMD64 아키텍처만 지원하기 때문에, AMD64 플랫폼으로 컨테이너 이미지를 빌드하여야 합니다. 컨테이너를 빌드하기 위해 아래 명령을 실행해 주세요.
